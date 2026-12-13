@@ -36,7 +36,18 @@ Some grids are synthetic scenarios we point chaos at on cue; others are real sys
 
 OpenTelemetry-native, with no proprietary agents to install. Use any OTel-compatible collector, export your data whenever you want, and keep it in the format it arrived in. No query language to learn, nothing locked in.
 
-Open source lives here too: an [OpenTelemetry trace generator](https://github.com/ImmersiveFusion/opentelemetry-tracegen), a [chaos simulator](https://github.com/ImmersiveFusion/opentelemetry-chaos-sim), and an [MCP server](https://github.com/ImmersiveFusion/deepcube-mcp-server) for querying live telemetry from your editor.
+### Open source
+
+Each project below works on its own, without a DeepCube account unless the table says otherwise.
+
+| Project | What it is | Use it when | License |
+|---------|------------|-------------|---------|
+| [Snowglobe](https://github.com/ImmersiveFusion/snowglobe) | An OpenTelemetry generator: logs, traces and metrics from a realistic 28-service system, with chaos you can switch on | You need believable telemetry to test a collector, a pipeline or a dashboard, and have no system to point at | Apache 2.0 |
+| [Shoebox](https://github.com/ImmersiveFusion/shoebox) | A small system you can break: describe services in a Mermaid diagram, break a call, send one request, and get real OpenTelemetry back | You want to see what one specific failure looks like in telemetry, on a system small enough to reason about | Apache 2.0 |
+| [Parallax](https://github.com/ImmersiveFusion/parallax) | Walks a graph of your services and makes repeat-safe HTTP GET and HEAD and gRPC health calls with W3C trace context, exporting its own spans over OTLP | You want traffic through your own running services, safely, to check that tracing connects end to end | Apache 2.0 |
+| [scenario-proto](https://github.com/ImmersiveFusion/scenario-proto) | A portable format for describing a software system and how it breaks, with a C# reader | You want to write a scenario once and run it in any tool that reads the format | Apache 2.0 |
+| [scenario-proto-go](https://github.com/ImmersiveFusion/scenario-proto-go) | The Go reader for the scenario format | You are reading or checking scenarios from Go | Apache 2.0 |
+| [deepcube-mcp-server](https://github.com/ImmersiveFusion/deepcube-mcp-server) | A Model Context Protocol server for querying your DeepCube telemetry from an AI assistant in your editor | You use DeepCube and want to ask about your live telemetry from VS Code (needs a DeepCube account) | MIT |
 
 ### What we stand on
 
